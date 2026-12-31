@@ -34,11 +34,11 @@ Root Trace 族谱是一套轻量、美观、完全运行在你自己电脑上的
 1. `input.js`: 每个人的信息。
 2. `index.html`: 可视化+可编辑网页。
 3. `wizard.html` + `start.py`: 建族谱向导，按步骤录入后生成只读关系图，自动保存并可一键生成 PDF（通过「启动向导」打开）。
-4. `\images`: 改文件夹需存储了所有人的图片。
-5. `generate_pdf.py`: 运行改代码可导出`pdf`。
+4. `images/`: 该文件夹存储了所有人的图片。
+5. `generate_pdf.py`: 运行该代码可导出 `pdf`。
 
 ## 如何使用
-#### 1. 网页上直接填写
+### 1. 网页上直接填写
 - 在项目文件夹找到`index.html`。
 - 打开后你会看到一个示例家庭树。
 - 点击人物头像会展开他的下一代；点击配偶可以从这个配偶开始，只看这一脉。
@@ -57,9 +57,14 @@ Root Trace 族谱是一套轻量、美观、完全运行在你自己电脑上的
 - 打开 **`input.js`** 文件，在开头的配置里填好：  
   - `start`：从哪一位成员开始生成 PDF（通常是最老的始祖）；  
   - `clan`：你的家族姓氏；  
-  - `motto`：你想放在封面上的祖训或一句话。`clan` 与 - `motto` 会在pdf封面页有所体现。
+  - `motto`：你想放在封面上的祖训或一句话。
+  - `clan` 与 `motto` 会显示在 PDF 的封面页上。
 - 运行`python generate_pdf.py`。
 - 最终的输出为 `family_tree.pdf`。
+
+导出效果（左：封面，右：成员页）：
+
+<p align="center"><img src="docs/screenshots/pdf-preview.png" alt="PDF 族谱封面与成员页" width="800"></p>
 
 
 ### 3. 用向导快速建族谱（推荐新手）
@@ -83,10 +88,14 @@ Root Trace 族谱是一套轻量、美观、完全运行在你自己电脑上的
 - 每个人都可以「上传照片」，照片直接保存到 `images` 文件夹（文件名是成员编号，如 `images/I500.jpg`）。
 - 填写过程自动保存草稿，刷新页面不会丢；点「重新开始」可以清空。
 
+<p align="center"><img src="docs/screenshots/wizard-step.png" alt="向导填写页面：配偶和子女" width="560"></p>
+
 **完成**：最后一步生成只读的家族关系图，同时**自动保存**为项目里的 `input.js`。
 - 如果原来的 `input.js` 不是向导生成的（比如示例数据，或者你手动改过的），会先备份为 `input.backup.js`。
 - 点「生成族谱 PDF」，会生成 `family_tree.pdf`（保存在项目文件夹里）并在浏览器中打开。
 - 之后也可以用 `index.html` 查看、继续编辑（比如补充再婚、叔伯姑姨等向导里没问到的人）。
+
+<p align="center"><img src="docs/screenshots/wizard-graph.png" alt="向导生成的家族关系图" width="800"></p>
 
 ## 示例
 
